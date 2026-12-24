@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data: raw and large generated files stay local
+data/raw/
+data/*.parquet
+data/*.csv
+!data/sample*.csv
+
+# Models
+models/*.pkl
+models/*.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
