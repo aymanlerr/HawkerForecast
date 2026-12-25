@@ -1,24 +1,8 @@
 {
-  "generated_at": "2026-12-25T10:14:10+08:00",
-  "sales_known_to": "2026-12-25",
+  "generated_at": "2026-12-26T03:22:18+08:00",
+  "sales_known_to": "2026-12-26",
   "simulated_sales": true,
   "days": [
-    {
-      "date": "2026-12-26",
-      "weekday": "Saturday",
-      "closed": false,
-      "public_holiday": null,
-      "school_holiday": true,
-      "weather": "Afternoon thundery showers",
-      "rain_chance": 0.6,
-      "rain_source": "data.gov.sg",
-      "plates": {
-        "chicken_rice": 48,
-        "char_siew_rice": 24,
-        "laksa": 20,
-        "wonton_noodle_soup": 16
-      }
-    },
     {
       "date": "2026-12-27",
       "weekday": "Sunday",
@@ -46,7 +30,7 @@
       "rain_source": "data.gov.sg",
       "plates": {
         "chicken_rice": 82,
-        "char_siew_rice": 42,
+        "char_siew_rice": 41,
         "laksa": 36,
         "wonton_noodle_soup": 27
       }
@@ -74,7 +58,7 @@
       "public_holiday": null,
       "school_holiday": true,
       "weather": null,
-      "rain_chance": 0.32,
+      "rain_chance": 0.33,
       "rain_source": "typical for the month",
       "plates": {
         "chicken_rice": 90,
@@ -90,7 +74,7 @@
       "public_holiday": null,
       "school_holiday": true,
       "weather": null,
-      "rain_chance": 0.32,
+      "rain_chance": 0.33,
       "rain_source": "typical for the month",
       "plates": {
         "chicken_rice": 95,
@@ -109,10 +93,26 @@
       "rain_chance": 0.24,
       "rain_source": "typical for the month",
       "plates": {
-        "chicken_rice": 67,
+        "chicken_rice": 68,
         "char_siew_rice": 25,
         "laksa": 21,
-        "wonton_noodle_soup": 23
+        "wonton_noodle_soup": 22
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "weekday": "Saturday",
+      "closed": false,
+      "public_holiday": null,
+      "school_holiday": true,
+      "weather": null,
+      "rain_chance": 0.24,
+      "rain_source": "typical for the month",
+      "plates": {
+        "chicken_rice": 54,
+        "char_siew_rice": 27,
+        "laksa": 22,
+        "wonton_noodle_soup": 17
       }
     }
   ]
