@@ -23,7 +23,8 @@ import numpy as np
 import pandas as pd
 
 from src.calendar_sg import (
-    PUBLIC_HOLIDAYS,
+    check_covered,
+    closed_dates,
     public_holiday_dates,
     school_holiday_dates,
 )
@@ -47,6 +48,7 @@ DISHES = {
     "laksa": 40,            # soupy: may hold up better in the rain
     "wonton_noodle_soup": 30,  # soupy
 }
+CLOSED_DATES = closed_dates()
 SOUPY_DISHES = {"laksa", "wonton_noodle_soup"}
 
 # Chance of rain at lunch, by month. Rough guesses: wettest around the
@@ -79,9 +81,9 @@ def simulate_rain(dates: pd.DatetimeIndex, rng: np.random.Generator) -> np.ndarr
     return rng.random(len(dates)) < probability
 
 
-def build_calendar(start: str, end: str, rng: np.random.Generator) -> pd.DataFrame:
-    """One row per day with all the flags the effects need."""
-    dates = pd.date_range(start, end, freq="D")
+def calendar_flags(dates: pd.DatetimeIndex) -> pd.DataFrame:
+    """One row per day with every flag known in advance (so not the rain)."""
+    check_covered(dates)
     public = public_holiday_dates()
     school = school_holiday_dates()
 
@@ -92,8 +94,13 @@ def build_calendar(start: str, end: str, rng: np.random.Generator) -> pd.DataFra
         "is_public_holiday": dates.isin(public),
         "is_school_holiday": dates.isin(school),
         "is_payday": [is_payday(d) for d in dates],
-        "is_rain": simulate_rain(dates, rng),
     })
+
+
+def build_calendar(start: str, end: str, rng: np.random.Generator) -> pd.DataFrame:
+    """One row per day with all the flags the effects need."""
+    dates = pd.date_range(start, end, freq="D")
+    return calendar_flags(dates).assign(is_rain=simulate_rain(dates, rng))
 
 
 # ---------------------------------------------------------------------------
@@ -118,10 +125,9 @@ def holiday_effect(day: pd.Series, dish: str) -> float:
     Weekends are already quiet, so a public holiday there changes nothing
     more. School holidays cost a little, as some parents take leave.
     """
+    if day["date"] in CLOSED_DATES:
+        return 0.0
     if day["is_public_holiday"]:
-        name = PUBLIC_HOLIDAYS[day["date"].strftime("%Y-%m-%d")]
-        if name.startswith("Chinese New Year"):
-            return 0.0
         return 1.0 if day["is_weekend"] else 0.5
     if day["is_school_holiday"]:
         return 0.95
@@ -143,8 +149,11 @@ def add_noise(expected: float, rng: np.random.Generator) -> int:
 # ---------------------------------------------------------------------------
 
 def simulate(start: str = START, end: str = END, seed: int = SEED) -> pd.DataFrame:
-    rng = np.random.default_rng(seed)
-    calendar = build_calendar(start, end, rng)
+    # Separate random streams for rain and sales, so a later `end` only adds
+    # days and never changes the earlier ones.
+    rain_rng = np.random.default_rng([seed, 0])
+    sales_rng = np.random.default_rng([seed, 1])
+    calendar = build_calendar(start, end, rain_rng)
 
     rows = []
     for _, day in calendar.iterrows():
@@ -160,7 +169,7 @@ def simulate(start: str = START, end: str = END, seed: int = SEED) -> pd.DataFra
                 **day.to_dict(),
                 "dish": dish,
                 "expected": expected,
-                "qty_sold": add_noise(expected, rng),
+                "qty_sold": add_noise(expected, sales_rng),
             })
 
     return pd.DataFrame(rows)

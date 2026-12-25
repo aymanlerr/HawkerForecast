@@ -10,12 +10,12 @@ import lightgbm as lgb
 import pandas as pd
 
 from src.baseline import same_day_last_week
-from src.evaluate import TEST_START, score_by_dish, time_split
+from src.evaluate import score_by_dish, time_split
 from src.simulate import OUTPUT as SALES_CSV
 
-# The last 3 months of training data choose the number of trees. The test
+# The last 3 months of the training data choose the number of trees. The test
 # period is never used for that, or its score would look better than it is.
-VALID_START = TEST_START - pd.DateOffset(months=3)
+VALID_MONTHS = 3
 MAX_TREES = 2000
 
 # `expected` must never be listed here: it is the simulator's hidden answer.
@@ -64,7 +64,8 @@ def train(history: pd.DataFrame) -> lgb.Booster:
     """Pick the number of trees on recent data, then refit on all of it."""
     # Closed days are the owner's decision, not demand, so don't learn them.
     history = history[history["qty_sold"] > 0]
-    recent = history["date"] >= VALID_START
+    last_day = history["date"].max()
+    recent = history["date"] > last_day - pd.DateOffset(months=VALID_MONTHS)
 
     fit = lgb.Dataset(history.loc[~recent, FEATURES], history.loc[~recent, "qty_sold"])
     valid = lgb.Dataset(
