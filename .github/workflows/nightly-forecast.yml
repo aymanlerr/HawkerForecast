@@ -1,0 +1,42 @@
+name: Nightly forecast
+
+on:
+  schedule:
+    # 13:17 UTC = 21:17 in Singapore, after closing time. GitHub can start
+    # scheduled jobs late, so this leaves room before midnight.
+    - cron: "17 13 * * *"
+  workflow_dispatch: # adds a "Run workflow" button on GitHub
+
+permissions:
+  contents: write # needed to push the new forecasts.json
+
+concurrency:
+  group: nightly-forecast
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # Only what the forecast needs; requirements.txt also has Jupyter.
+      - name: Install packages
+        run: pip install pandas numpy lightgbm requests
+
+      - name: Forecast the next 7 days
+        run: python -m src.forecast
+
+      - name: Commit the new forecast
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/forecasts.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update forecast"
+          git pull --rebase
+          git push
