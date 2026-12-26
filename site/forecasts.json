@@ -1,24 +1,8 @@
 {
-  "generated_at": "2026-12-26T03:22:18+08:00",
-  "sales_known_to": "2026-12-26",
+  "generated_at": "2026-12-27T02:11:09+08:00",
+  "sales_known_to": "2026-12-27",
   "simulated_sales": true,
   "days": [
-    {
-      "date": "2026-12-27",
-      "weekday": "Sunday",
-      "closed": false,
-      "public_holiday": null,
-      "school_holiday": true,
-      "weather": "Windy and occasional showers",
-      "rain_chance": 0.6,
-      "rain_source": "data.gov.sg",
-      "plates": {
-        "chicken_rice": 41,
-        "char_siew_rice": 20,
-        "laksa": 17,
-        "wonton_noodle_soup": 13
-      }
-    },
     {
       "date": "2026-12-28",
       "weekday": "Monday",
@@ -57,13 +41,13 @@
       "closed": false,
       "public_holiday": null,
       "school_holiday": true,
-      "weather": null,
-      "rain_chance": 0.33,
-      "rain_source": "typical for the month",
+      "weather": "Afternoon thundery showers",
+      "rain_chance": 0.6,
+      "rain_source": "data.gov.sg",
       "plates": {
-        "chicken_rice": 90,
-        "char_siew_rice": 45,
-        "laksa": 38,
+        "chicken_rice": 86,
+        "char_siew_rice": 43,
+        "laksa": 37,
         "wonton_noodle_soup": 28
       }
     },
@@ -74,7 +58,7 @@
       "public_holiday": null,
       "school_holiday": true,
       "weather": null,
-      "rain_chance": 0.33,
+      "rain_chance": 0.34,
       "rain_source": "typical for the month",
       "plates": {
         "chicken_rice": 95,
@@ -93,10 +77,10 @@
       "rain_chance": 0.24,
       "rain_source": "typical for the month",
       "plates": {
-        "chicken_rice": 68,
+        "chicken_rice": 67,
         "char_siew_rice": 25,
         "laksa": 21,
-        "wonton_noodle_soup": 22
+        "wonton_noodle_soup": 23
       }
     },
     {
@@ -113,6 +97,22 @@
         "char_siew_rice": 27,
         "laksa": 22,
         "wonton_noodle_soup": 17
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "weekday": "Sunday",
+      "closed": false,
+      "public_holiday": null,
+      "school_holiday": true,
+      "weather": null,
+      "rain_chance": 0.24,
+      "rain_source": "typical for the month",
+      "plates": {
+        "chicken_rice": 40,
+        "char_siew_rice": 24,
+        "laksa": 19,
+        "wonton_noodle_soup": 14
       }
     }
   ]
