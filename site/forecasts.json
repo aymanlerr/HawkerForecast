@@ -1,38 +1,22 @@
 {
-  "generated_at": "2026-12-29T07:25:44+08:00",
-  "sales_known_to": "2026-12-29",
+  "generated_at": "2026-12-30T04:50:27+08:00",
+  "sales_known_to": "2026-12-30",
   "simulated_sales": true,
   "days": [
-    {
-      "date": "2026-12-30",
-      "weekday": "Wednesday",
-      "closed": false,
-      "public_holiday": null,
-      "school_holiday": true,
-      "weather": "Afternoon thundery showers",
-      "rain_chance": 0.6,
-      "rain_source": "data.gov.sg",
-      "plates": {
-        "chicken_rice": 86,
-        "char_siew_rice": 43,
-        "laksa": 37,
-        "wonton_noodle_soup": 28
-      }
-    },
     {
       "date": "2026-12-31",
       "weekday": "Thursday",
       "closed": false,
       "public_holiday": null,
       "school_holiday": true,
-      "weather": "Afternoon thundery showers",
+      "weather": "Afternoon and evening thundery showers",
       "rain_chance": 0.6,
       "rain_source": "data.gov.sg",
       "plates": {
         "chicken_rice": 89,
         "char_siew_rice": 44,
         "laksa": 37,
-        "wonton_noodle_soup": 29
+        "wonton_noodle_soup": 28
       }
     },
     {
@@ -78,7 +62,7 @@
       "rain_source": "typical for the month",
       "plates": {
         "chicken_rice": 39,
-        "char_siew_rice": 24,
+        "char_siew_rice": 23,
         "laksa": 19,
         "wonton_noodle_soup": 14
       }
@@ -94,7 +78,7 @@
       "rain_source": "typical for the month",
       "plates": {
         "chicken_rice": 92,
-        "char_siew_rice": 46,
+        "char_siew_rice": 47,
         "laksa": 37,
         "wonton_noodle_soup": 29
       }
@@ -112,6 +96,22 @@
         "chicken_rice": 96,
         "char_siew_rice": 48,
         "laksa": 39,
+        "wonton_noodle_soup": 30
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": "Wednesday",
+      "closed": false,
+      "public_holiday": null,
+      "school_holiday": false,
+      "weather": null,
+      "rain_chance": 0.24,
+      "rain_source": "typical for the month",
+      "plates": {
+        "chicken_rice": 96,
+        "char_siew_rice": 48,
+        "laksa": 40,
         "wonton_noodle_soup": 30
       }
     }
