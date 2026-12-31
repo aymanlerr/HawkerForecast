@@ -1,37 +1,21 @@
 {
-  "generated_at": "2026-12-31T07:33:52+08:00",
-  "sales_known_to": "2026-12-31",
+  "generated_at": "2027-01-01T04:36:00+08:00",
+  "sales_known_to": "2027-01-01",
   "simulated_sales": true,
   "days": [
-    {
-      "date": "2027-01-01",
-      "weekday": "Friday",
-      "closed": false,
-      "public_holiday": "New Year's Day",
-      "school_holiday": true,
-      "weather": "Afternoon thundery showers",
-      "rain_chance": 0.6,
-      "rain_source": "data.gov.sg",
-      "plates": {
-        "chicken_rice": 66,
-        "char_siew_rice": 25,
-        "laksa": 21,
-        "wonton_noodle_soup": 22
-      }
-    },
     {
       "date": "2027-01-02",
       "weekday": "Saturday",
       "closed": false,
       "public_holiday": null,
       "school_holiday": true,
-      "weather": "Afternoon thundery showers",
-      "rain_chance": 0.6,
+      "weather": "Partly cloudy and occasionally windy",
+      "rain_chance": 0.1,
       "rain_source": "data.gov.sg",
       "plates": {
-        "chicken_rice": 50,
-        "char_siew_rice": 25,
-        "laksa": 21,
+        "chicken_rice": 55,
+        "char_siew_rice": 27,
+        "laksa": 22,
         "wonton_noodle_soup": 17
       }
     },
@@ -57,7 +41,7 @@
       "closed": false,
       "public_holiday": null,
       "school_holiday": false,
-      "weather": "Afternoon thundery showers",
+      "weather": "Afternoon passing showers",
       "rain_chance": 0.6,
       "rain_source": "data.gov.sg",
       "plates": {
@@ -74,10 +58,10 @@
       "public_holiday": null,
       "school_holiday": false,
       "weather": null,
-      "rain_chance": 0.24,
+      "rain_chance": 0.25,
       "rain_source": "typical for the month",
       "plates": {
-        "chicken_rice": 96,
+        "chicken_rice": 95,
         "char_siew_rice": 48,
         "laksa": 39,
         "wonton_noodle_soup": 30
@@ -90,7 +74,7 @@
       "public_holiday": null,
       "school_holiday": false,
       "weather": null,
-      "rain_chance": 0.24,
+      "rain_chance": 0.25,
       "rain_source": "typical for the month",
       "plates": {
         "chicken_rice": 96,
@@ -106,13 +90,29 @@
       "public_holiday": null,
       "school_holiday": false,
       "weather": null,
-      "rain_chance": 0.24,
+      "rain_chance": 0.25,
       "rain_source": "typical for the month",
       "plates": {
-        "chicken_rice": 97,
+        "chicken_rice": 96,
         "char_siew_rice": 48,
         "laksa": 40,
         "wonton_noodle_soup": 30
+      }
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": "Friday",
+      "closed": false,
+      "public_holiday": null,
+      "school_holiday": false,
+      "weather": null,
+      "rain_chance": 0.25,
+      "rain_source": "typical for the month",
+      "plates": {
+        "chicken_rice": 89,
+        "char_siew_rice": 47,
+        "laksa": 42,
+        "wonton_noodle_soup": 32
       }
     }
   ]
