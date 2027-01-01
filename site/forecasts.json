@@ -1,38 +1,22 @@
 {
-  "generated_at": "2027-01-01T04:36:00+08:00",
-  "sales_known_to": "2027-01-01",
+  "generated_at": "2027-01-02T04:55:31+08:00",
+  "sales_known_to": "2027-01-02",
   "simulated_sales": true,
   "days": [
-    {
-      "date": "2027-01-02",
-      "weekday": "Saturday",
-      "closed": false,
-      "public_holiday": null,
-      "school_holiday": true,
-      "weather": "Partly cloudy and occasionally windy",
-      "rain_chance": 0.1,
-      "rain_source": "data.gov.sg",
-      "plates": {
-        "chicken_rice": 55,
-        "char_siew_rice": 27,
-        "laksa": 22,
-        "wonton_noodle_soup": 17
-      }
-    },
     {
       "date": "2027-01-03",
       "weekday": "Sunday",
       "closed": false,
       "public_holiday": null,
       "school_holiday": true,
-      "weather": "Afternoon thundery showers",
+      "weather": "Afternoon passing showers",
       "rain_chance": 0.6,
       "rain_source": "data.gov.sg",
       "plates": {
         "chicken_rice": 37,
         "char_siew_rice": 22,
         "laksa": 18,
-        "wonton_noodle_soup": 14
+        "wonton_noodle_soup": 13
       }
     },
     {
@@ -41,7 +25,7 @@
       "closed": false,
       "public_holiday": null,
       "school_holiday": false,
-      "weather": "Afternoon passing showers",
+      "weather": "Afternoon thundery showers",
       "rain_chance": 0.6,
       "rain_source": "data.gov.sg",
       "plates": {
@@ -57,13 +41,13 @@
       "closed": false,
       "public_holiday": null,
       "school_holiday": false,
-      "weather": null,
-      "rain_chance": 0.25,
-      "rain_source": "typical for the month",
+      "weather": "Afternoon thundery showers",
+      "rain_chance": 0.6,
+      "rain_source": "data.gov.sg",
       "plates": {
-        "chicken_rice": 95,
-        "char_siew_rice": 48,
-        "laksa": 39,
+        "chicken_rice": 88,
+        "char_siew_rice": 44,
+        "laksa": 38,
         "wonton_noodle_soup": 30
       }
     },
@@ -74,10 +58,10 @@
       "public_holiday": null,
       "school_holiday": false,
       "weather": null,
-      "rain_chance": 0.25,
+      "rain_chance": 0.27,
       "rain_source": "typical for the month",
       "plates": {
-        "chicken_rice": 96,
+        "chicken_rice": 95,
         "char_siew_rice": 48,
         "laksa": 40,
         "wonton_noodle_soup": 30
@@ -90,7 +74,7 @@
       "public_holiday": null,
       "school_holiday": false,
       "weather": null,
-      "rain_chance": 0.25,
+      "rain_chance": 0.27,
       "rain_source": "typical for the month",
       "plates": {
         "chicken_rice": 96,
@@ -106,13 +90,29 @@
       "public_holiday": null,
       "school_holiday": false,
       "weather": null,
-      "rain_chance": 0.25,
+      "rain_chance": 0.27,
       "rain_source": "typical for the month",
       "plates": {
-        "chicken_rice": 89,
+        "chicken_rice": 88,
         "char_siew_rice": 47,
         "laksa": 42,
         "wonton_noodle_soup": 32
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": "Saturday",
+      "closed": false,
+      "public_holiday": null,
+      "school_holiday": false,
+      "weather": null,
+      "rain_chance": 0.27,
+      "rain_source": "typical for the month",
+      "plates": {
+        "chicken_rice": 50,
+        "char_siew_rice": 25,
+        "laksa": 22,
+        "wonton_noodle_soup": 17
       }
     }
   ]
